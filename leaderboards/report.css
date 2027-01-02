@@ -1,0 +1,132 @@
+:root {
+  color-scheme: dark;
+  --back: #0a0b10; --box: #12141c; --raised: #1b1d29; --line: #878ca8; --thin: #474c66; --rule: #2b2e3f;
+  --text: #f2f1f7; --dim: #a6a9be; --accent: #b9a8f8; --bar: #8a77dc; --lost: #f0968f;
+  --first: #f0c976; --second: #cfe0e8; --third: #df9d6e;
+  --knot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26' fill='none' stroke='%23b4b8d0' stroke-width='1.5'%3E%3Ccircle cx='13' cy='13' r='11' fill='%230e1016' stroke='none'/%3E%3Crect x='7' y='7' width='12' height='12' rx='2.5' transform='rotate(45 13 13)'/%3E%3Ccircle cx='13' cy='13' r='5.4'/%3E%3Ccircle cx='13' cy='13' r='1.7' fill='%23b4b8d0' stroke='none'/%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: radial-gradient(1100px 700px at 50% -120px, #191824, var(--back)) no-repeat var(--back); color: var(--text); font: 16px/1.4 "Segoe UI", system-ui, sans-serif; }
+.page { max-width: 1080px; margin: 0 auto; padding: 14px 20px 26px; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+h1, h2, p, dl, dd, ul { margin: 0; padding: 0; }
+small { font-size: 12.5px; color: var(--dim); }
+
+.ways { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: baseline; padding: 0 4px 18px; }
+.ways strong { font-size: 18px; font-weight: 600; margin-right: auto; }
+.ways a { color: var(--dim); padding: 4px 0; }
+.ways a[aria-current] { color: var(--accent); }
+
+/* two thin lines around each box, with a knot on each corner */
+.box { position: relative; background: var(--box); border: 1px solid var(--line); border-radius: 12px; padding: 24px 26px; margin: 0 0 22px;
+  box-shadow: inset 0 0 0 4px var(--box), inset 0 0 0 5px var(--thin); }
+.box::before { content: ""; position: absolute; inset: -8px; pointer-events: none;
+  background: var(--knot) 0 0, var(--knot) 100% 0, var(--knot) 0 100%, var(--knot) 100% 100%; background-size: 26px 26px; background-repeat: no-repeat; }
+h2 { font-size: 23px; font-weight: 400; line-height: 1.25; }
+
+.head { display: grid; grid-template-columns: 104px 1fr; gap: 0 22px; align-items: center; }
+.head > svg { width: 104px; height: 104px; fill: none; stroke: var(--accent); }
+.over { font-size: 15px; letter-spacing: .22em; text-transform: uppercase; color: var(--dim); overflow-wrap: anywhere; }
+h1 { font-size: 36px; font-weight: 400; line-height: 1.2; overflow-wrap: anywhere; }
+.under { font-size: 19px; color: var(--accent); }
+.under, .top { display: flex; flex-wrap: wrap; align-items: baseline; }
+.under span + span::before, .top span + span::before { content: "|"; padding: 0 9px; opacity: .6; }
+.under .how { text-transform: uppercase; letter-spacing: .03em; }
+.tiles { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 20px; margin-top: 18px; padding: 18px 4px 0; border-top: 1px solid var(--rule); }
+dt { font-size: 13.5px; letter-spacing: .04em; text-transform: uppercase; color: var(--dim); }
+dd { font-size: 26px; line-height: 1.25; }
+.top { grid-column: 1 / -1; margin-top: 20px; padding: 9px 16px; border: 1px solid var(--thin); border-radius: 9px; background: var(--raised); font-size: 21px; }
+.top b { font-size: 15px; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-right: 26px; }
+.top .name { font-size: inherit; margin: 0; }
+.top b::before, .loot li::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 13px; vertical-align: 1px; background: currentColor; transform: rotate(45deg); }
+
+.loot ul { list-style: none; margin-top: 8px; font-size: 19px; }
+.loot li { padding: 3px 4px; }
+.godly { color: #f3ba4d; } .imperial { color: #cb9ffb; } .royal { color: #86b4ff; } .majestic { color: #a3bccb; } .rare { color: #6fd3bf; } .mighty { color: #94d48a; }
+
+table { width: 100%; margin-top: 12px; border-collapse: separate; border-spacing: 0 6px; }
+th { padding: 8px 10px; font-size: 13.5px; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; text-align: left; color: var(--dim); background: var(--raised); white-space: nowrap; }
+td { padding: 10px; vertical-align: middle; }
+th:first-child, td:first-child { border-radius: 8px 0 0 8px; padding-left: 16px; }
+th:last-child, td:last-child { border-radius: 0 8px 8px 0; padding-right: 14px; }
+tbody tr:nth-child(even) td { background: #191b26; }
+.number { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rank { width: 52px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.who { overflow-wrap: break-word; max-width: 420px; }
+.name { font-size: 18px; margin-right: 6px; }
+td.share { color: var(--accent); }
+td small { display: block; }
+.whole { white-space: nowrap; }
+.first { --place: var(--first); } .second { --place: var(--second); } .third { --place: var(--third); }
+.first, .second, .third { position: relative; }
+.first::after, .second::after, .third::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--place); border-left-width: 7px; border-radius: 8px; pointer-events: none; }
+.first .rank, .second .rank, .third .rank { color: var(--place); }
+.bar { display: block; width: 100%; height: 4px; margin-top: 5px; fill: var(--bar); }
+.mark { display: inline-block; padding: 0 8px; margin: 0 5px 0 0; border: 1px solid currentColor; border-radius: 9px; font-size: 12px; line-height: 17px; color: var(--first); white-space: nowrap; vertical-align: 2px; }
+.did { font-size: 13px; color: var(--dim); margin-right: 5px; white-space: nowrap; }
+.died { color: var(--lost); }
+.chip { display: inline-block; min-width: 82px; padding: 2px 10px; border-radius: 7px; text-align: center; font-size: 15px; background: var(--raised); }
+.warrior { background: #45282c; color: #f4aaa5; } .ranger { background: #233a2a; color: #a6da9f; } .rogue { background: #43391f; color: #efd189; }
+.mage { background: #332d55; color: #c0b5f7; } .druid { background: #1c3c41; color: #8ed6d8; } .vampire { background: #4a1020; color: #ff8d9c; } .pettamer { background: #4a2a16; color: #ffb27d; }
+.dullahan { background: #20303a; color: #9fd0ee; } .bard { background: #45204a; color: #eda6f0; } .runecaller { background: #2b2262; color: #b9a9ff; }
+
+.pick { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+select { font: inherit; color: inherit; background: var(--raised); border: 1px solid var(--thin); border-radius: 8px; padding: 6px 10px; max-width: 100%; }
+.others { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; padding: 0 4px; color: var(--dim); }
+.others:empty { display: none; }
+.empty { padding: 26px 0; text-align: center; color: var(--dim); }
+#note { padding: 16px 4px 0; font-size: 13.5px; color: var(--dim); }
+#note.off { color: var(--lost); }
+
+/* the leaderboards: a small list for each thing someone can be the best at */
+.boards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px 34px; margin-top: 16px; }
+.board h3 { margin: 0; padding: 0 2px 7px; font-size: 13.5px; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; color: var(--dim); border-bottom: 1px solid var(--thin); }
+.board ol { list-style: none; margin: 0; padding: 0; }
+.board li { position: static; display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; gap: 0 10px; align-items: center; padding: 7px 2px; border-bottom: 1px solid var(--rule); }
+.board li:last-child { border-bottom: 0; }
+.board li::after { content: none; }
+.board .rank { width: auto; }
+.board .name { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 17px; }
+.board .chip { display: none; }
+.board .amount { text-align: right; font-size: 18px; font-variant-numeric: tabular-nums; }
+.board .first .amount { color: var(--first); }
+.board small { display: block; }
+.more { margin-top: 10px; text-align: right; }
+.more a { color: var(--accent); }
+
+/* on a phone each row becomes a small card */
+@media (max-width: 760px) {
+  .page { padding: 12px 14px 20px; }
+  .ways { gap: 2px 18px; padding-bottom: 14px; } .ways strong { width: 100%; }
+  .box { padding: 20px 16px; }
+  .head { grid-template-columns: 62px 1fr; gap: 0 14px; }
+  .head > svg { width: 62px; height: 62px; }
+  .over { font-size: 11.5px; letter-spacing: .14em; }
+  h1 { font-size: 26px; }
+  .under { font-size: 15px; }
+  .tiles { gap: 12px; }
+  dt { font-size: 11.5px; } dd { font-size: 19px; }
+  .top { font-size: 17px; } .top b { width: 100%; font-size: 13px; }
+  .loot ul { font-size: 16px; }
+  .box table, .box tbody { display: block; }
+  .box thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .box tbody tr { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; padding: 11px 13px; margin-top: 9px; border: 1px solid var(--rule); border-radius: 9px; }
+  .box tbody tr:nth-child(even) { background: #191b26; }
+  .box tbody tr::after { inset: -1px; border-left-width: 5px; }
+  .box tbody tr td { display: block; width: auto; max-width: none; padding: 0; background: none; text-align: left; white-space: normal; overflow-wrap: break-word; }
+  .box td::before { content: attr(data-title); display: block; font-size: 11.5px; letter-spacing: .03em; text-transform: uppercase; color: var(--dim); }
+  .box td.who::before, .box td.wide::before, .box td.class::before { content: none; }
+  .box td.wide, .box td.who { grid-column: 1 / -1; padding-right: 66px; }
+  .box td.rank { position: absolute; top: 12px; right: 13px; }
+  .box td.rank::before { display: inline; padding-right: 5px; }
+  .box td.class { grid-column: 1 / -1; } .box td.when { grid-column: span 2; }
+  .box .bosses tbody tr { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .box .ranking tbody tr { grid-template-columns: 22px repeat(4, auto); justify-content: space-between; }
+  .box .ranking td.rank { position: static; font-size: 17px; } .box .ranking td.rank::before { content: none; }
+  .box .ranking td.who { grid-column: 2 / 5; padding: 0; } .box .ranking td.class { grid-column: 5; justify-self: end; }
+  .box .ranking td.damage { grid-column: 1 / 3; }
+  .chip { min-width: 0; font-size: 13px; padding: 1px 8px; white-space: nowrap; }
+}
+@media (prefers-contrast: more) { :root { --dim: #d0d2e0; --thin: #9095ad; --rule: #6a6f88; } }
